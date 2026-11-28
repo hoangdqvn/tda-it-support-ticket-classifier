@@ -1,4 +1,9 @@
-streamlit
-scikit-learn
-pandas
-joblib
+# 実行に必要なパッケージ（動作確認済みの環境に合わせて固定）
+# 動作確認環境: Python 3.11.8
+streamlit==1.67.0
+scikit-learn==1.9.1  # 学習済みモデルの作成時と同じ版。変更するとモデルを読み込めない場合がある
+pandas==3.1.1
+joblib==1.6.0
+# scikit-learn の依存。モデル（pickle）の互換性のため版を固定
+numpy==2.4.6
+scipy==1.17.1

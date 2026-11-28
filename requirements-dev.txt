@@ -1,0 +1,5 @@
+-r requirements.txt
+# テスト
+pytest==9.2.0
+# 学習・評価（src/train.py の混同行列PNG）。アプリ本体では使わない
+matplotlib==3.11.2

@@ -3,19 +3,33 @@ __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Virtual environments
+# Virtual environments / 環境ファイル
 .venv/
 venv/
 ENV/
+.env
+.env.*
 
-# Data and models
-data/
-models/
+# AIツール用のローカル設定（.venv 内を指すシンボリックリンクのため管理しない）
+.agents/
+.claude/
+
+# Data: データセットはコミットしない（仕様書の data/README.md のみ管理）
+data/*
+!data/README.md
+
+# Models: 最終モデルだけをコミットする
+models/*
+!models/.gitkeep
+!models/ticket_classifier.joblib
 
 # Jupyter and Streamlit
 .ipynb_checkpoints/
-*.streamlit/
+.streamlit/secrets.toml
 
 # OS files
 .DS_Store

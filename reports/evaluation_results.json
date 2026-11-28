@@ -1,0 +1,295 @@
+{
+  "data_path": "data/tickets.csv",
+  "filter": {
+    "review_status": "reviewed"
+  },
+  "random_state": 42,
+  "test_size": 0.2,
+  "n_samples": 350,
+  "n_train": 280,
+  "n_test": 70,
+  "class_counts": {
+    "Network": 50,
+    "Hardware": 50,
+    "Software": 50,
+    "Access": 50,
+    "Storage": 50,
+    "Printing": 50,
+    "Administrative Rights": 50
+  },
+  "labels": [
+    "Access",
+    "Administrative Rights",
+    "Hardware",
+    "Network",
+    "Printing",
+    "Software",
+    "Storage"
+  ],
+  "comparison": {
+    "higher_macro_f1_model": "LinearSVC",
+    "macro_f1_difference": 3.580379520229382e-05,
+    "macro_f1_tolerance": 0.01,
+    "selected_model": "LogisticRegression",
+    "selection_rule": "Macro F1 の差が許容値未満なら実質同等とみなし、predict_proba が使える LogisticRegression を選ぶ。許容値以上 LinearSVC が高い場合のみ LinearSVC",
+    "saved_model_path": "models/ticket_classifier.joblib"
+  },
+  "models": {
+    "LogisticRegression": {
+      "accuracy": 0.8714285714285714,
+      "macro_f1": 0.8706724795181229,
+      "classification_report": {
+        "Access": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 10.0
+        },
+        "Administrative Rights": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 10.0
+        },
+        "Hardware": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Network": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Printing": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Software": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Storage": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1-score": 0.8235294117647058,
+          "support": 10.0
+        },
+        "accuracy": 0.8714285714285714,
+        "macro avg": {
+          "precision": 0.8805194805194806,
+          "recall": 0.8714285714285716,
+          "f1-score": 0.8706724795181229,
+          "support": 70.0
+        },
+        "weighted avg": {
+          "precision": 0.8805194805194805,
+          "recall": 0.8714285714285714,
+          "f1-score": 0.870672479518123,
+          "support": 70.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          7
+        ]
+      ],
+      "supports_predict_proba": true,
+      "confusion_matrix_png": "reports/confusion_matrix_logisticregression.png"
+    },
+    "LinearSVC": {
+      "accuracy": 0.8714285714285714,
+      "macro_f1": 0.8707082833133252,
+      "classification_report": {
+        "Access": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 10.0
+        },
+        "Administrative Rights": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "Hardware": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Network": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 10.0
+        },
+        "Printing": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Software": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Storage": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1-score": 0.8235294117647058,
+          "support": 10.0
+        },
+        "accuracy": 0.8714285714285714,
+        "macro avg": {
+          "precision": 0.8792207792207792,
+          "recall": 0.8714285714285716,
+          "f1-score": 0.8707082833133252,
+          "support": 70.0
+        },
+        "weighted avg": {
+          "precision": 0.8792207792207791,
+          "recall": 0.8714285714285714,
+          "f1-score": 0.8707082833133253,
+          "support": 70.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          7
+        ]
+      ],
+      "supports_predict_proba": false,
+      "confusion_matrix_png": "reports/confusion_matrix_linearsvc.png"
+    }
+  }
+}

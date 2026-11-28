@@ -36,7 +36,7 @@ EXPECTED_COLUMNS = [
 ]
 
 VALID_SOURCE_TYPES = ["synthetic", "real"]
-VALID_REVIEW_STATUSES = ["reviewed", "unreviewed"]
+VALID_REVIEW_STATUSES = ["reviewed", "unreviewed", "needs_review"]
 
 # ラベル曖昧性チェック用の簡易キーワード（目安であり、確定判定ではない）
 CATEGORY_KEYWORDS = {
@@ -149,8 +149,8 @@ def show_source_review_consistency(df):
     print(f"無効な source_type の行数: {len(bad_source)}")
     print(f"無効な review_status の行数: {len(bad_review)}")
     # 実データなのに未レビューのものは、個人情報の確認漏れの恐れがある
-    risky = df[(df["source_type"] == "real") & (df["review_status"] == "unreviewed")]
-    print(f"実データ(real)なのに未レビュー(unreviewed)の行数: {len(risky)}")
+    risky = df[(df["source_type"] == "real") & (df["review_status"] != "reviewed")]
+    print(f"実データ(real)なのに未レビュー(reviewed以外)の行数: {len(risky)}")
 
 
 def show_repetitive_templates(df):
